@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from data import PRODUCTS
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from backend.data import PRODUCTS
 
 # Initialize the FastAPI application
 app = FastAPI(title="Myntra Smart Outfit Builder & Size-Confidence API")
@@ -28,10 +30,6 @@ class FeedbackRequest(BaseModel):
 # In-memory storage for saved outfits and post-order fit feedback
 SAVED_OUTFITS = []
 FIT_FEEDBACK = []
-
-@app.get("/")
-def home():
-    return {"message": "Myntra Smart Outfit Builder API is running!"}
 
 # 1. Smart-filtered product catalog endpoint
 @app.get("/products")
@@ -104,3 +102,8 @@ def get_store_insights():
         "size_accuracy_rate": f"{accuracy}%",
         "recent_feedback": FIT_FEEDBACK[-5:]
     }
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+@app.get("/")
+def serve_frontend():
+    return FileResponse("static/index.html")
