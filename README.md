@@ -1,4 +1,4 @@
-#👗 Myntra Smart Outfit Builder & Size-Confidence Storefront
+# 👗 Myntra Smart Outfit Builder & Size-Confidence Storefront
 
 An intelligent fashion storefront built for the **Myntra TechGration Hackathon 2026** that eliminates online sizing guesswork and helps shoppers curate complete looks in seconds.
 
@@ -35,4 +35,5 @@ An intelligent fashion storefront built for the **Myntra TechGration Hackathon 2
    ```
 
 4. **Open in browser:**
+   Visit `http://localhost:8000`
    Visit `http://localhost:8000`
